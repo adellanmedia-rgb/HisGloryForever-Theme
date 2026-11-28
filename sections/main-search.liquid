@@ -39,6 +39,18 @@
             <p class="h3">{{ 'search.no_results' | t: terms: search.terms }}</p>
             <a href="{{ routes.all_products_collection_url }}" class="button button--secondary">{{ 'search.shop_all' | t }}</a>
           </div>
+          {%- if s.no_results_products != blank -%}
+            <div class="search-suggestions">
+              {%- if s.no_results_heading != blank -%}
+                <h2 class="h3 search-suggestions__heading">{{ s.no_results_heading | escape }}</h2>
+              {%- endif -%}
+              <ul class="product-grid product-grid--4" role="list">
+                {%- for suggestion in s.no_results_products -%}
+                  <li class="product-grid__item">{% render 'product-card', product: suggestion %}</li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
         {%- else -%}
           <ul class="product-grid product-grid--4" role="list">
             {%- for item in search.results -%}
@@ -70,7 +82,9 @@
   "name": "Search results",
   "class": "section-main-search",
   "settings": [
-    { "type": "range", "id": "results_per_page", "min": 8, "max": 48, "step": 4, "label": "Results per page", "default": 24 }
+    { "type": "range", "id": "results_per_page", "min": 8, "max": 48, "step": 4, "label": "Results per page", "default": 24 },
+    { "type": "text", "id": "no_results_heading", "label": "No-results heading", "default": "You might like these" },
+    { "type": "product_list", "id": "no_results_products", "label": "Products to suggest when nothing matches", "limit": 8 }
   ]
 }
 {% endschema %}

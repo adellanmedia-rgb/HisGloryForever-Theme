@@ -2717,3 +2717,7 @@ input:checked + .facet__option .facet__swatch { box-shadow: 0 0 0 2px var(--colo
 
 /* Gift-card-only carts: hide shipping messages */
 .free-shipping[hidden], .made-for-you-note[hidden] { display: none; }
+
+/* Search: suggested products when nothing matches */
+.search-suggestions { margin-top: 4rem; }
+.search-suggestions__heading { text-align: center; margin: 0 0 2.4rem; }
