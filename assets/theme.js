@@ -473,6 +473,7 @@
         }
 
         idInput.value = variant.id;
+        idInput.dispatchEvent(new Event('change', { bubbles: true }));
         buttons.forEach((b) => (b.disabled = !variant.available));
         labels.forEach((l) => (l.textContent = variant.available ? data.strings.add : data.strings.soldOut));
 

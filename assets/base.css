@@ -2721,3 +2721,6 @@ input:checked + .facet__option .facet__swatch { box-shadow: 0 0 0 2px var(--colo
 /* Search: suggested products when nothing matches */
 .search-suggestions { margin-top: 4rem; }
 .search-suggestions__heading { text-align: center; margin: 0 0 2.4rem; }
+
+/* Shop Pay Installments banner under Add to cart */
+.product__installments { margin-top: 1.2rem; font-size: 1.3rem; }

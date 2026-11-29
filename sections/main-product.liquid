@@ -184,6 +184,9 @@
             </button>
           {%- endif -%}
         </div>
+        {%- unless product.gift_card? -%}
+          <div class="product__installments">{{ form | payment_terms }}</div>
+        {%- endunless -%}
         <p class="cart-error" data-form-error role="alert" hidden></p>
       {%- endform -%}
 
