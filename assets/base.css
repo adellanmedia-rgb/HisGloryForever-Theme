@@ -2727,3 +2727,8 @@ input:checked + .facet__option .facet__swatch { box-shadow: 0 0 0 2px var(--colo
 .cart__installments { font-size: 1.3rem; }
 .cart__installments:not(:has(shopify-payment-terms)) { display: none; }
 .cart-drawer__form { display: grid; gap: inherit; }
+
+/* Sale prices: crossed-out original next to the sale price */
+.card__meta .card__compare, .product__price .product__compare { margin-right: 0.6rem; }
+.sticky-atc__price .product__compare { font-size: inherit; margin-right: 0.4rem; }
+.card__price-from { margin-right: 0.3rem; }

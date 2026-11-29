@@ -1,5 +1,6 @@
 <!doctype html>
-<html class="no-js" lang="{{ request.locale.iso_code }}">
+{%- capture sale_cfg -%}{%- render 'sale-settings' -%}{%- endcapture -%}{%- assign sale_cfg = sale_cfg | strip | split: ',' -%}
+<html class="no-js" lang="{{ request.locale.iso_code }}"{% unless product.gift_card? %} data-sale-pct="{{ sale_cfg[0] }}" data-sale-end="{{ sale_cfg[1] }}"{% endunless %}>
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">

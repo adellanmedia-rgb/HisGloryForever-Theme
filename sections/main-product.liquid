@@ -275,7 +275,7 @@
   <div class="sticky-atc scheme-white" data-sticky-atc aria-hidden="true">
     <div class="sticky-atc__info">
       <span class="sticky-atc__title">{{ product.title | escape }}</span>
-      <span class="sticky-atc__price" data-sticky-price>{{ current_variant.price | money_without_trailing_zeros }}</span>
+      <span class="sticky-atc__price" data-sticky-price>{%- render 'sale-price', price: current_variant.price, compare_at: current_variant.compare_at_price, gift_card: product.gift_card?, style: 'product' -%}</span>
     </div>
     <button type="submit" form="{{ form_id }}" class="button sticky-atc__button" data-add-button tabindex="-1" {% unless current_variant.available %}disabled{% endunless %}>
       <span data-add-label>{%- if current_variant.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}</span>

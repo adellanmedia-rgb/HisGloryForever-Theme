@@ -80,14 +80,7 @@
     <div class="card__info">
       <h3 class="card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
       <p class="card__meta">
-        {%- if product.compare_at_price > product.price -%}
-          <s class="card__compare">{{ product.compare_at_price | money_without_trailing_zeros }}</s>
-          <span class="card__price card__price--sale">{{ product.price | money_without_trailing_zeros }}</span>
-        {%- else -%}
-          <span class="card__price">
-            {%- if product.price_varies -%}{%- assign price_min_money = product.price_min | money_without_trailing_zeros -%}{{ 'products.from' | t: price: price_min_money }}{%- else -%}{{ product.price | money_without_trailing_zeros }}{%- endif -%}
-          </span>
-        {%- endif -%}
+        {%- render 'sale-price', price: product.price, compare_at: product.compare_at_price, gift_card: product.gift_card?, style: 'card', from: product.price_varies -%}
         {%- if product.available == false -%}
           <span class="card__badge"><span class="card__dot" aria-hidden="true">· </span>{{ 'products.sold_out' | t }}</span>
         {%- elsif badge != blank -%}

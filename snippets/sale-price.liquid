@@ -1,0 +1,41 @@
+{%- comment -%}
+Price with the store-wide sale shown as a crossed-out original and the sale price.
+The sale itself is the automatic discount; this only displays it. Gift cards are excluded.
+Params: price, compare_at, gift_card (bool), style ('product' or 'card'), from (bool, card "From" prefix)
+{%- endcomment -%}
+{%- liquid
+  capture cfg
+    render 'sale-settings'
+  endcapture
+  assign cfg_parts = cfg | strip | split: ','
+  assign pct = cfg_parts[0] | plus: 0
+  assign sale_end = cfg_parts[1] | plus: 0
+  assign now_s = 'now' | date: '%s' | plus: 0
+  assign on_sale = false
+  if gift_card != true and now_s < sale_end and pct > 0
+    assign on_sale = true
+  endif
+  assign original = price
+  if compare_at > price
+    assign original = compare_at
+  endif
+  assign off = price | times: pct | divided_by: 100.0 | round
+  assign sale = price | minus: off
+  if style == 'card'
+    assign c_class = 'card__compare'
+    assign p_class = 'card__price'
+  else
+    assign c_class = 'product__compare'
+    assign p_class = 'product__price-current'
+  endif
+-%}
+{%- if from -%}<span class="{{ p_class }}-from">{{ 'products.from' | t: price: '' | strip }}</span> {% endif -%}
+{%- if on_sale -%}
+  <s class="{{ c_class }}">{{ original | money_without_trailing_zeros }}</s>
+  <span class="{{ p_class }} {{ p_class }}--sale">{{ sale | money_without_trailing_zeros }}</span>
+{%- elsif compare_at > price -%}
+  <s class="{{ c_class }}">{{ compare_at | money_without_trailing_zeros }}</s>
+  <span class="{{ p_class }} {{ p_class }}--sale">{{ price | money_without_trailing_zeros }}</span>
+{%- else -%}
+  <span class="{{ p_class }}">{{ price | money_without_trailing_zeros }}</span>
+{%- endif -%}

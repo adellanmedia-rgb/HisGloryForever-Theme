@@ -28,6 +28,25 @@
 
   const formatMoneyShort = (cents) => formatMoney(cents).replace(/[.,]00(?=\D*$)/, '');
 
+  // Store-wide sale shown in prices (set on <html> by layout/theme.liquid; off for gift cards and after the end time)
+  const salePct = () => {
+    const d = document.documentElement.dataset;
+    const pct = Number(d.salePct || 0);
+    return pct > 0 && Date.now() / 1000 < Number(d.saleEnd || 0) ? pct : 0;
+  };
+  const salePriceHtml = (price, compareAt, fmt, style) => {
+    const c = style === 'card' ? 'card__compare' : 'product__compare';
+    const p = style === 'card' ? 'card__price' : 'product__price-current';
+    const pct = salePct();
+    if (pct) {
+      const original = compareAt > price ? compareAt : price;
+      const sale = price - Math.round((price * pct) / 100);
+      return `<s class="${c}">${fmt(original)}</s> <span class="${p} ${p}--sale">${fmt(sale)}</span>`;
+    }
+    if (compareAt > price) return `<s class="${c}">${fmt(compareAt)}</s> <span class="${p} ${p}--sale">${fmt(price)}</span>`;
+    return `<span class="${p}">${fmt(price)}</span>`;
+  };
+
   /* ---------- Focus trap for drawers ---------- */
 
   const focusable = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -481,14 +500,11 @@
         const priceEl = $('[data-price]', section);
         if (priceEl) {
           const badge = $('.product__badge', priceEl);
-          let html = variant.compare_at_price > variant.price
-            ? `<s class="product__compare">${fmt(variant.compare_at_price)}</s><span class="product__price-current product__price-current--sale">${fmt(variant.price)}</span>`
-            : `<span class="product__price-current">${fmt(variant.price)}</span>`;
-          priceEl.innerHTML = html;
+          priceEl.innerHTML = salePriceHtml(variant.price, variant.compare_at_price, fmt, 'product');
           if (badge) priceEl.appendChild(badge);
         }
         const sticky = $('[data-sticky-price]', section);
-        if (sticky) sticky.textContent = fmt(variant.price);
+        if (sticky) sticky.innerHTML = salePriceHtml(variant.price, variant.compare_at_price, fmt, 'product');
 
         // Show the variant's photo first
         if (variant.featured_media) {
@@ -728,7 +744,7 @@
             <a href="${p.url}" class="card__media media">${img}</a>
             <div class="card__info">
               <h3 class="card__title"><a href="${p.url}">${esc(p.title)}</a></h3>
-              <p class="card__meta"><span class="card__price">${fmt(p.price)}</span></p>
+              <p class="card__meta">${p.handle === 'gift-card' ? `<span class="card__price">${fmt(p.price)}</span>` : salePriceHtml(p.price, p.compare_at_price, fmt, 'card')}</p>
               <button type="button" class="link-inline" data-wishlist-remove="${esc(p.handle)}">Remove</button>
             </div></div></li>`;
         }).join('');
