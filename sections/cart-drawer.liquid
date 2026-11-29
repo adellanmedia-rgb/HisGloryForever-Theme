@@ -40,20 +40,21 @@
           <span>-{{ discount.total_allocated_amount | money }}</span>
         </div>
       {%- endfor -%}
+      {%- form 'cart', cart, class: 'cart-drawer__form' -%}
       <div class="cart-drawer__subtotal">
         <span>{{ 'sections.cart.subtotal' | t }}</span>
         <span>{{ cart.total_price | money_with_currency }}</span>
       </div>
       <p class="cart-drawer__note">{{ 'sections.cart.taxes_shipping' | t }}</p>
+      <div class="cart__installments">{{ form | payment_terms }}</div>
       {%- if settings.made_for_you_note != blank -%}{%- assign gift_only = false -%}{%- if cart.item_count > 0 and cart.requires_shipping == false -%}{%- assign gift_only = true -%}{%- endif -%}
         <div class="made-for-you-note" data-shipping-note{% if gift_only %} hidden{% endif %}>
           {% render 'icon', icon: 'made' %}
           <div class="rte">{{ settings.made_for_you_note }}</div>
         </div>
       {%- endif -%}
-      <form action="{{ routes.cart_url }}" method="post">
         <button type="submit" name="checkout" class="button button--full">{{ 'sections.cart.checkout' | t }}</button>
-      </form>
+      {%- endform -%}
       <a href="{{ routes.cart_url }}" class="link-underline text-center" style="justify-self: center;">{{ 'sections.cart.view_cart' | t }}</a>
     </div>
   {%- endif -%}

@@ -16,7 +16,7 @@
       {%- endif -%}
     </div>
   {%- else -%}
-    <form action="{{ routes.cart_url }}" method="post" class="cart-page__layout" id="CartPageForm">
+    {%- form 'cart', cart, class: 'cart-page__layout', id: 'CartPageForm' -%}
       <div class="cart-page__items">
         <ul class="cart-items" role="list">
           {%- for item in cart.items -%}
@@ -42,6 +42,7 @@
           <span>{{ cart.total_price | money_with_currency }}</span>
         </div>
         <p class="cart-drawer__note">{{ 'sections.cart.taxes_shipping' | t }}</p>
+        <div class="cart__installments">{{ form | payment_terms }}</div>
 
         {%- if s.show_note -%}
           <div class="cart-page__note">
@@ -63,7 +64,7 @@
           <div class="cart-page__express">{{ content_for_additional_checkout_buttons }}</div>
         {%- endif -%}
       </aside>
-    </form>
+    {%- endform -%}
   {%- endif -%}
 </div>
 

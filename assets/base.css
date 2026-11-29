@@ -2724,3 +2724,6 @@ input:checked + .facet__option .facet__swatch { box-shadow: 0 0 0 2px var(--colo
 
 /* Shop Pay Installments banner under Add to cart */
 .product__installments { margin-top: 1.2rem; font-size: 1.3rem; }
+.cart__installments { font-size: 1.3rem; }
+.cart__installments:not(:has(shopify-payment-terms)) { display: none; }
+.cart-drawer__form { display: grid; gap: inherit; }
