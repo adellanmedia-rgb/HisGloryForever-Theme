@@ -250,13 +250,13 @@
         "type": "number",
         "id": "arrival_min_days",
         "label": "Earliest arrival (business days)",
-        "default": 6
+        "default": 7
       },
       {
         "type": "number",
         "id": "arrival_max_days",
         "label": "Latest arrival (business days)",
-        "default": 11
+        "default": 10
       },
       {
         "type": "text",

@@ -46,13 +46,13 @@
         "christmas-cutoff": {
           "type": "message",
           "settings": {
-            "text": "Order by Dec 10 for Christmas Delivery",
-            "link": "/collections/all",
+            "text": "Order by Wed, Dec 9 for Christmas Delivery",
+            "link": "/collections/christmas",
             "link_label": "Shop Now",
             "details": "",
             "details_label": "Details",
             "starts_at": "2026-12-01 00:00:00 -0500",
-            "ends_at": "2026-12-10 23:59:59 -0500"
+            "ends_at": "2026-12-10 02:59:59 -0500"
           }
         },
         "made-for-you": {
