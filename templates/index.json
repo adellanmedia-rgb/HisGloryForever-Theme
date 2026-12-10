@@ -326,6 +326,7 @@
     },
     "xmas_grid": {
       "type": "mixed-grid",
+      "disabled": true,
       "settings": {
         "color_scheme": "white",
         "heading": "Made for the season",
@@ -341,6 +342,7 @@
     },
     "xmas_gifts": {
       "type": "category-tiles",
+      "disabled": true,
       "blocks": {
         "g1": {
           "type": "tile",
