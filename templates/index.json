@@ -282,17 +282,18 @@
       "type": "crest-teaser",
       "settings": {
         "color_scheme": "light",
-        "eyebrow": "The Signature Collection",
-        "heading": "The crest. Coming soon.",
-        "text": "<p>Crown, shield and the H-G-F monogram, embroidered on the chest. A collection that lets the mark speak for itself.</p>",
-        "show_signup": true,
+        "eyebrow": "The HGF Crest",
+        "heading": "What the crest stands for.",
+        "text": "<p>HGF is His Glory Forever, from Romans 11:36: \"To Him be the glory forever.\" At the heart of the monogram, a cross sits inside the G. The crown is for the King. The shield is for the faith that guards us.</p>",
+        "show_signup": false,
         "button_label": "Notify me",
+        "link_label": "Shop the Collection",
+        "link": "/collections/all",
         "privacy_text": "We'll email you when the Signature Collection arrives.",
         "success_message": "You're on the list. We'll let you know first.",
         "padding_top": 96,
         "padding_bottom": 96
-      },
-      "disabled": true
+      }
     },
     "king_video": {
       "type": "video-feature",
@@ -399,6 +400,7 @@
   },
   "order": [
     "hero",
+    "crest",
     "xmas_grid",
     "xmas_gifts",
     "king_video",
@@ -411,7 +413,6 @@
     "walk",
     "spotlight",
     "our_why",
-    "crest",
     "prayer"
   ]
 }
